@@ -6387,6 +6387,31 @@
         padding-inline-start: var(--__collection-grid-gap-sm, var(--spacer-sm));
         padding-inline-end: var(--__collection-grid-gap-sm, var(--spacer-sm));
       }
+      ul[data-sb-uuid='57962a60-2bc9-4cb1-a22b-c57b6fc7a553'] {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--collection-grid-gap, var(--spacer));
+        margin: var(--collection-grid-gap, var(--spacer)) 0 0 !important;
+        padding: 0;
+      }
+      ul[data-sb-uuid='57962a60-2bc9-4cb1-a22b-c57b6fc7a553'] .items-grid__item {
+        flex: initial;
+        max-width: none;
+        width: auto;
+        margin: 0;
+        padding-inline-start: 0;
+        padding-inline-end: 0;
+      }
+      @media (max-width: 1199px) {
+        ul[data-sb-uuid='57962a60-2bc9-4cb1-a22b-c57b6fc7a553'] {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 767px) {
+        ul[data-sb-uuid='57962a60-2bc9-4cb1-a22b-c57b6fc7a553'] {
+          grid-template-columns: 1fr;
+        }
+      }
       .option-align-content-left .items-grid__item {
         text-align: start;
       }
