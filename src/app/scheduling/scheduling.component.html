@@ -1,0 +1,155 @@
+<section class="scheduling">
+  <header class="scheduling__header">
+    <p class="scheduling__eyebrow">Agendar consulta</p>
+    <h1 class="scheduling__title">We look forward to meeting with you</h1>
+    <p class="scheduling__subtitle">Select a date and time <span aria-hidden="true">*</span></p>
+  </header>
+
+  <article class="scheduling__card" aria-live="polite">
+    <div class="scheduling__selected-date">
+      {{ selectedDateLabel }}
+    </div>
+
+    <div class="scheduling__month-bar">
+      <button type="button" class="scheduling__month-button" (click)="goToPreviousMonth()" aria-label="Previous month">
+        ‹
+      </button>
+      <span class="scheduling__month-label">{{ monthLabel }}</span>
+      <button type="button" class="scheduling__month-button" (click)="goToNextMonth()" aria-label="Next month">
+        ›
+      </button>
+    </div>
+
+    <div class="scheduling__week-bar">
+      <button type="button" class="scheduling__week-button" (click)="goToPreviousWeek()" aria-label="Previous week">
+        ‹
+      </button>
+      <ul class="scheduling__day-list">
+        <li *ngFor="let day of visibleDays">
+          <button
+            type="button"
+            class="scheduling__day-button"
+            [class.is-selected]="isSelectedDay(day)"
+            (click)="selectDate(day)"
+            [attr.aria-pressed]="isSelectedDay(day)"
+          >
+            <span class="scheduling__day-weekday">{{ day | date: 'EEE' }}</span>
+            <span class="scheduling__day-number">{{ day | date: 'dd' }}</span>
+          </button>
+        </li>
+      </ul>
+      <button type="button" class="scheduling__week-button" (click)="goToNextWeek()" aria-label="Next week">
+        ›
+      </button>
+    </div>
+
+    <div class="scheduling__slot-columns">
+      <section class="scheduling__slot-column" aria-labelledby="morning-slot-label">
+        <h2 id="morning-slot-label" class="scheduling__slot-heading">Morning</h2>
+        <div class="scheduling__slot-grid">
+          <button
+            *ngFor="let slot of morningSlots"
+            type="button"
+            class="scheduling__slot"
+            [class.is-selected]="isSelectedSlot(slot.label)"
+            (click)="selectTimeSlot(slot.label)"
+            [attr.aria-pressed]="isSelectedSlot(slot.label)"
+          >
+            {{ slot.label }}
+          </button>
+        </div>
+      </section>
+
+      <section class="scheduling__slot-column" aria-labelledby="afternoon-slot-label">
+        <h2 id="afternoon-slot-label" class="scheduling__slot-heading">Afternoon</h2>
+        <div class="scheduling__slot-grid">
+          <button
+            *ngFor="let slot of afternoonSlots"
+            type="button"
+            class="scheduling__slot"
+            [class.is-selected]="isSelectedSlot(slot.label)"
+            (click)="selectTimeSlot(slot.label)"
+            [attr.aria-pressed]="isSelectedSlot(slot.label)"
+          >
+            {{ slot.label }}
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="scheduling__timezone" aria-label="Timezone">
+      <span>{{ timezoneLabel }}</span>
+    </div>
+  </article>
+
+  <form class="scheduling__form" [formGroup]="scheduleForm" (ngSubmit)="submit()" novalidate>
+    <label class="scheduling__form-label" for="schedule-name">
+      Name <span aria-hidden="true">*</span>
+    </label>
+    <input
+      id="schedule-name"
+      type="text"
+      formControlName="name"
+      class="scheduling__form-input"
+      [class.has-error]="scheduleForm.get('name')?.invalid && scheduleForm.get('name')?.touched"
+      autocomplete="name"
+      required
+    />
+    <p class="scheduling__error" *ngIf="scheduleForm.get('name')?.invalid && scheduleForm.get('name')?.touched">
+      Please enter your name.
+    </p>
+
+    <label class="scheduling__form-label" for="schedule-email">
+      Email address <span aria-hidden="true">*</span>
+    </label>
+    <input
+      id="schedule-email"
+      type="email"
+      formControlName="email"
+      class="scheduling__form-input"
+      [class.has-error]="scheduleForm.get('email')?.invalid && scheduleForm.get('email')?.touched"
+      autocomplete="email"
+      required
+    />
+    <p class="scheduling__error" *ngIf="scheduleForm.get('email')?.invalid && scheduleForm.get('email')?.touched">
+      Please enter a valid email.
+    </p>
+
+    <label class="scheduling__form-label" for="schedule-phone">
+      Phone number <span aria-hidden="true">*</span>
+    </label>
+    <input
+      id="schedule-phone"
+      type="tel"
+      formControlName="phone"
+      class="scheduling__form-input"
+      [class.has-error]="scheduleForm.get('phone')?.invalid && scheduleForm.get('phone')?.touched"
+      autocomplete="tel"
+      required
+    />
+    <p class="scheduling__error" *ngIf="scheduleForm.get('phone')?.invalid && scheduleForm.get('phone')?.touched">
+      Please enter your phone number.
+    </p>
+
+    <p class="scheduling__reminder" *ngIf="!selectedTimeSlot">
+      Select a time slot above to continue.
+    </p>
+
+    <button type="submit" class="scheduling__submit" [disabled]="isSubmitDisabled">
+      Confirm appointment
+    </button>
+  </form>
+
+  <section
+    class="scheduling__confirmation"
+    *ngIf="submittedSummary"
+    aria-live="assertive"
+    aria-atomic="true"
+  >
+    <h2 class="scheduling__confirmation-title">Appointment request received</h2>
+    <p class="scheduling__confirmation-body">
+      Thanks {{ submittedSummary?.name }}! We will follow up at {{ submittedSummary?.email }} with details for
+      {{ submittedSummary?.dateLabel }} at {{ submittedSummary?.slot }}.
+    </p>
+  </section>
+</section>
