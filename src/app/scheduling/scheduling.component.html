@@ -1,8 +1,8 @@
 <section class="scheduling">
   <header class="scheduling__header">
     <p class="scheduling__eyebrow">Agendar consulta</p>
-    <h1 class="scheduling__title">We look forward to meeting with you</h1>
-    <p class="scheduling__subtitle">Select a date and time <span aria-hidden="true">*</span></p>
+    <h1 class="scheduling__title">Estamos ansiosos para nos encontrar com você</h1>
+    <p class="scheduling__subtitle">Selecione data e horário <span aria-hidden="true">*</span></p>
   </header>
 
   <article class="scheduling__card" aria-live="polite">
@@ -84,7 +84,7 @@
 
   <form class="scheduling__form" [formGroup]="scheduleForm" (ngSubmit)="submit()" novalidate>
     <label class="scheduling__form-label" for="schedule-name">
-      Name <span aria-hidden="true">*</span>
+      Nome <span aria-hidden="true">*</span>
     </label>
     <input
       id="schedule-name"
@@ -96,11 +96,11 @@
       required
     />
     <p class="scheduling__error" *ngIf="scheduleForm.get('name')?.invalid && scheduleForm.get('name')?.touched">
-      Please enter your name.
+      Digite seu nome.
     </p>
 
     <label class="scheduling__form-label" for="schedule-email">
-      Email address <span aria-hidden="true">*</span>
+      Email  <span aria-hidden="true">*</span>
     </label>
     <input
       id="schedule-email"
@@ -116,7 +116,7 @@
     </p>
 
     <label class="scheduling__form-label" for="schedule-phone">
-      Phone number <span aria-hidden="true">*</span>
+      Número <span aria-hidden="true">*</span>
     </label>
     <input
       id="schedule-phone"
@@ -132,11 +132,11 @@
     </p>
 
     <p class="scheduling__reminder" *ngIf="!selectedTimeSlot">
-      Select a time slot above to continue.
+      Selecione um horário pra continuar.
     </p>
 
     <button type="submit" class="scheduling__submit" [disabled]="isSubmitDisabled">
-      Confirm appointment
+      Confirmar consulta
     </button>
   </form>
 
