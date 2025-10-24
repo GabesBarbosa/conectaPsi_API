@@ -5,8 +5,7 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrls: ['./app.scss']
+  template: '<router-outlet></router-outlet>'
 })
 export class App {
   protected readonly title = signal('conectaPsi');
